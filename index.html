@@ -60,57 +60,48 @@ img,video{display:block;max-width:100%}
 .btn:active{transform:scale(.97)}
 .btn svg{width:18px;height:18px;flex:none}
 .btn.big{padding:18px 28px;font-size:18px;width:100%;max-width:420px}
-.btn .price{opacity:.85;font-weight:600}
 .note{font-size:13px;color:var(--muted);margin-top:10px}
 
+
 /* ---------- первый экран ---------- */
-.hero{padding:34px 0 26px;text-align:center}
-.pin{font-weight:700;font-size:clamp(15px,4.2vw,19px);color:var(--link);line-height:1.35}
-.pin b{color:#fff}
-.hero h1{font-size:clamp(31px,8.4vw,64px);margin:18px auto 0;max-width:900px}
+section{padding:34px 0}
+h2{font-size:clamp(27px,7vw,42px)}
+.sub{color:#c9d4de;margin-top:8px}
+.hero{padding:22px 0 20px}
+.hero-g{display:grid;gap:18px}
+.hero h1{font-size:clamp(30px,8.2vw,56px);text-wrap:balance}
 .hero h1 em{font-style:normal;color:var(--tg)}
-.hero .lead{font-size:clamp(17px,4.4vw,20px);color:#c9d4de;max-width:640px;margin:18px auto 0}
-.hero .lead b{color:#fff}
-.hero .cta{margin-top:26px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:30px auto 0;max-width:720px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 8px}
-.stat b{display:block;font:800 clamp(21px,6vw,32px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.015em;white-space:nowrap}
-.stat.m b{color:var(--money)}
-.stat span{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.3}
-.nav4{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
-.nav4 a{background:var(--panel2);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600}
-.nav4 a i{font-style:normal;color:var(--tg);margin-right:6px}
+.lead{font-size:clamp(16px,4.2vw,20px);color:#c9d4de;margin-top:10px}
+.post{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 24px 70px rgba(42,171,238,.16)}
+.post video{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover}
+.h-cta{text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.stats b{display:block;font:800 clamp(21px,6vw,30px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.015em;white-space:nowrap}
+.stats .g{color:var(--money)}
+.stats span{font-size:12.5px;color:var(--muted)}
+@media(min-width:900px){
+  .hero{padding:48px 0 34px}
+  .hero-g{grid-template-columns:1fr 1.12fr;grid-template-rows:auto 1fr;column-gap:44px}
+  .h-txt{align-self:end}
+  .h-vid{grid-column:2;grid-row:1/3;align-self:center}
+  .h-cta{text-align:left;max-width:420px}
+}
 
-/* ---------- блоки «проблема → решение» ---------- */
-.prob{padding:54px 0 10px}
-.ph{display:block}
-.ph h2{min-width:0;overflow-wrap:break-word}
-.pn{display:block;font-size:14px;font-weight:600;color:var(--link);margin-bottom:6px}
-.ph h2{font-size:clamp(34px,9vw,60px)}
-.pain{margin-top:16px;display:block;max-width:560px;background:rgba(42,171,238,.08);border-left:3px solid var(--tg);border-radius:4px 10px 10px 4px;padding:9px 14px;font-size:16px;font-weight:500;color:#dbe6f0}
-.pain s{opacity:.8}
-.solve{font-size:clamp(17px,4.5vw,21px);margin-top:14px;max-width:760px;color:#d6dee6}
-.solve b{color:#fff}
-
-/* посты из канала */
-.feed{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 16px 6px;margin:0 -16px;scrollbar-width:none}
-.feed::-webkit-scrollbar{display:none}
-.post{flex:0 0 min(86%,380px);scroll-snap-align:center;background:var(--panel);border-radius:16px 16px 16px 4px;overflow:hidden;border:1px solid var(--line)}
-.thumb{position:relative;aspect-ratio:16/9.1;background:#000}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.thumb .dur{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:600;border-radius:10px;padding:4px 9px}
-.thumb .play{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center}
-.thumb .play:after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
-.post .body{padding:12px 14px 12px}
-.post h3{font-size:15px;font-weight:700;line-height:1.35;text-transform:uppercase}
-.tc{margin-top:8px;font-size:14px;line-height:1.75}
-.tc a{color:var(--link)}
-.meta{display:flex;justify-content:flex-end;gap:10px;color:var(--muted);font-size:12px;margin-top:6px}
-.swipe{font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px}
+/* ---------- таймкоды ---------- */
+.chs{display:grid;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ch{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;padding:13px 16px;cursor:pointer}
+.ch:last-child{border-bottom:0}
+.ch:hover,.ch.on{background:var(--panel2)}
+.ch i{font-style:normal;color:var(--link);font-variant-numeric:tabular-nums}
+.ch b{display:block;font-size:17px}
+.ch span{color:var(--muted);font-size:14.5px;min-width:0}
+.ch b{color:var(--text)}
+.ch:focus-visible,.switch button:focus-visible,.ab-play:focus-visible,summary:focus-visible{outline:2px solid var(--tg);outline-offset:-2px}
+@media(min-width:900px){.chs{grid-template-columns:1fr 1fr}.ch:nth-child(odd){border-right:1px solid var(--line)}.ch:last-child{grid-column:1/-1;border-right:0}}
 
 /* до / после */
 .ab-grid{display:grid;gap:12px;margin-top:22px}
-@media(min-width:760px){.ab-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.ab-grid{grid-template-columns:repeat(3,1fr)}}
 .ab{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
 .ab-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .ab-top h3{font-size:15px}
@@ -130,425 +121,155 @@ img,video{display:block;max-width:100%}
 .ab-time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .ab-note{margin-top:10px;font-size:13.5px;line-height:1.45;color:#c9d4de}
 .ab-note b{color:#fff}
-.plug{margin-top:22px;background:linear-gradient(135deg,rgba(42,171,238,.16),rgba(42,171,238,.04));border:1px solid rgba(42,171,238,.45);border-radius:var(--r);padding:18px 18px 20px}
-.plug-tag{display:inline-block;font:700 11.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--tg)}
-.plug-h{font:800 clamp(21px,5.2vw,28px)/1.15 "Inter Tight",sans-serif;letter-spacing:-.01em;margin-top:8px;text-wrap:balance}
-.plug-more{display:inline-block;margin-top:12px;color:var(--tg);font-weight:700;font-size:15px}
-.plug p{margin-top:10px;color:#c9d4de;font-size:15px;line-height:1.55}
-
-/* рифмовник */
-.rif{display:grid;gap:22px;align-items:center;margin-top:22px}
-@media(min-width:760px){.rif{grid-template-columns:300px 1fr}}
-.phone{width:min(270px,72vw);margin:0 auto;border-radius:34px;padding:9px;background:#05080c;border:1px solid #2a3a4a;box-shadow:0 30px 80px rgba(42,171,238,.18)}
-.phone video{border-radius:26px;width:100%;aspect-ratio:9/16;object-fit:cover;background:#0b0f14}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{background:var(--panel2);border-radius:999px;padding:8px 13px;font-size:14px}
-.chips span b{color:var(--tg)}
 
 
+.more{display:inline-block;margin-top:14px;color:var(--link);font-weight:600}
 
-/* статистика в стиле Telegram */
-.tstat{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:22px}
-.tstat-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.tstat-h b{font-size:17px}
-.tstat-h span,.pay-h span{font-size:12.5px;color:var(--muted)}
-.tstat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.tstat-grid div{background:var(--bg);border-radius:14px;padding:14px}
-.tstat-grid span{display:block;font-size:13px;color:var(--muted)}
-.tstat-grid b{display:block;font:800 clamp(22px,6.4vw,34px)/1.15 "Inter Tight",sans-serif;letter-spacing:-.015em;margin-top:4px;white-space:nowrap}
-.tstat-grid b.g{color:var(--money)}
-.pay{margin-top:20px}
-.pay-h b{display:block;font-size:16px}
-.pay-h span{display:block;margin-top:2px}
-.row{display:grid;grid-template-columns:78px 1fr auto;align-items:center;gap:10px;margin-top:12px;font-size:14px}
-.row .l{color:#c9d4de;line-height:1.2}
-.row .l em{display:block;font-style:normal;font-size:11.5px;color:var(--link)}
-.row b{font-variant-numeric:tabular-nums;min-width:62px;text-align:right}
-.bar{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#1c6fb8,var(--tg));transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
-.tstat.in .bar i{width:var(--w)}
-.row.me b{color:var(--money)}
-.row.me .bar i{background:linear-gradient(90deg,#2f8f3a,var(--money))}
-
-/* всё в telegram */
-.tgbox{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;margin-top:22px}
-.files{display:grid;gap:4px;margin-top:6px}
-@media(min-width:760px){.files{grid-template-columns:1fr 1fr;column-gap:22px}}
-.file{display:flex;align-items:center;gap:13px;padding:10px 0;border-bottom:1px solid var(--line)}
-.file:last-child{border-bottom:0}
-.fi{width:46px;height:46px;border-radius:50%;background:var(--tg);display:grid;place-items:center;flex:none}
-.fi svg{width:22px;height:22px;fill:#fff}
-.file b{display:block;font-size:15.5px}
-.file span{font-size:13px;color:var(--muted)}
-
-/* уроки */
-.lessons{margin-top:22px;display:grid;gap:14px}
-@media(min-width:760px){.lessons{grid-template-columns:1fr 1fr}}
-.lgroup{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 8px}
-.lgroup h4{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
-.lesson{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}
-.lesson:first-of-type{border-top:0}
-.lesson i{font-style:normal;color:var(--tg);font-weight:800;min-width:22px}
-.lesson em{font-style:normal;margin-left:auto;padding-left:8px;font-size:11.5px;color:var(--muted);white-space:nowrap}
-.lesson.soon{color:#b9c5d1}
-
-/* цена */
-.price-card{background:linear-gradient(160deg,#1b3550,#17212b 55%);border:1px solid #2d4a66;border-radius:26px;padding:28px 20px;text-align:center;margin-top:22px}
-.price-card .old{color:var(--muted);font-size:15px}
-.price-card .amount{font:900 clamp(72px,20vw,112px)/1 "Inter Tight",sans-serif;letter-spacing:-.05em;margin:8px 0 2px}
-.price-card .once{color:#c9d4de}
-.incl{text-align:left;max-width:480px;margin:22px auto 24px;display:grid;gap:10px}
-.incl div{display:flex;gap:11px;font-size:16px}
-.incl div:before{content:"✓";color:var(--money);font-weight:800}
-.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:560px;margin:0 auto 24px}
-.vs div{background:rgba(0,0,0,.2);border-radius:12px;padding:10px 6px;font-size:12px;color:var(--muted)}
-.vs b{display:block;color:#fff;font-size:15px;text-decoration:line-through;text-decoration-color:var(--hot)}
-
-/* faq */
-.faq{margin-top:22px;display:grid;gap:10px}
-.faq details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:0 16px}
-.faq summary{list-style:none;cursor:pointer;padding:16px 0;font-weight:700;display:flex;justify-content:space-between;gap:12px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"+";color:var(--tg);font-size:22px;line-height:1}
-.faq details[open] summary:after{content:"–"}
-.faq p{padding:0 0 16px;color:#c9d4de}
-
-.sec{padding:54px 0 0}
-.sec h2{font-size:clamp(26px,6.6vw,44px)}
-.sec .sub{color:var(--muted);margin-top:10px;font-size:16px}
-.final{text-align:center;padding:64px 0 40px}
-.final h2{font-size:clamp(28px,7.4vw,52px)}
-.final p{color:#c9d4de;margin:14px auto 24px;max-width:520px}
+/* ---------- вопросы и финал ---------- */
+.faq{margin-top:14px;max-width:760px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0}
+.faq p{color:#c9d4de;padding-bottom:14px}
+.final{text-align:center;padding:30px 0 54px}
+.final h2{margin:0 auto 18px;max-width:18ch;text-wrap:balance}
 footer{border-top:1px solid var(--line);padding:26px 0 calc(30px + env(safe-area-inset-bottom));color:var(--muted);font-size:13px}
 footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px}
 footer a{color:var(--link)}
-
-
-.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
-.rv.in{opacity:1;transform:none}
-html:not(.js) .rv{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
-<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13.1l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 2.9c.9-.3 1.6.2 1.4 1.4z"/></symbol>
-  <symbol id="file" viewBox="0 0 24 24"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5z"/></symbol>
-  <symbol id="folder" viewBox="0 0 24 24"><path d="M10 4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h6z"/></symbol>
-  <symbol id="note" viewBox="0 0 24 24"><path d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3h-6z"/></symbol>
 </svg>
 
-<!-- ============ ШАПКА в стиле канала ============ -->
 <header class="top">
   <div class="wrap">
     <div class="ava">S</div>
-    <div class="chan"><b>СУПЕР ГАЙД</b><span>закрытый Telegram-канал</span></div>
-    <a class="btn" href="https://t.me/vtrendevip_bot?start=site"><svg><use href="#tg"/></svg>Сделать трек</a>
+    <div class="chan"><b>СУПЕР ГАЙД</b><span>канал «Закрытый клуб»</span></div>
+    <a class="btn" href="https://t.me/vtrendevip_bot?start=site"><svg><use href="#tg"/></svg>Перейти</a>
   </div>
 </header>
 
-<!-- ============ ПЕРВЫЙ ЭКРАН ============ -->
+<!-- ============ ПЕРВЫЙ ЭКРАН: обещание + видео канала + кнопка ============ -->
 <section class="hero">
-  <div class="wrap">
-    <h1 class="display">Я собрал <em>самый простой</em> гайд, как стать рэпером</h1>
-    <p class="lead">Закрываю 4 главные проблемы любого артиста: <b>биты, студия, текст и деньги</b>. Всё в одном Telegram-канале, разжёвано от А до Я.</p>
-    <div class="cta">
-      <a class="btn big" href="https://t.me/vtrendevip_bot?start=site"><svg><use href="#tg"/></svg>Сделать трек</a>
+  <div class="wrap hero-g">
+    <div class="h-txt">
+      <h1 class="display">Я собрал <em>самый простой</em> гайд, как стать рэпером</h1>
+      <p class="lead">Бит, запись на телефон, сведение и текст. Всё в одном Telegram-канале.</p>
     </div>
-    <div class="stats">
-      <div class="stat"><b>53 млн</b><span>прослушиваний моих треков</span></div>
-      <div class="stat m"><b>$25K</b><span>со стримингов</span></div>
-      <div class="stat"><b>6 мес</b><span>на всё это</span></div>
-    </div>
-    <nav class="nav4">
-      <a href="#beats"><i>01</i>Биты</a>
-      <a href="#studio"><i>02</i>Студия</a>
-      <a href="#text"><i>03</i>Текст</a>
-      <a href="#money"><i>04</i>Монетизация</a>
-    </nav>
-  </div>
-</section>
-
-<!-- ============ 01 БИТЫ ============ -->
-<section class="prob" id="beats">
-  <div class="wrap">
-    <div class="ph rv"><span class="pn">Проблема 1 из 4</span><h2 class="display">Биты</h2></div>
-    <div class="pain rv">Нет денег на битмейкера? Не умеешь делать музыку?</div>
-    <p class="solve rv">За <b>1 час</b> научишься делать свои биты <b>в любом жанре</b>. Создавай биты с помощью ИИ или перебивай <b>любой бит</b>, который тебе понравился. Ты сам себе битмейкер — <b>бесплатно</b>, и воплощаешь любые фантазии.</p>
-
-    <div class="feed rv">
-      <article class="post">
-        <div class="thumb"><img src="img/lesson-3.jpg" alt="Урок 2 — бит в Ableton" loading="lazy" /></div>
-        <div class="body">
-          <h3>Урок 2. Делаем хитовый бит с помощью ИИ! Секрет хитового семпла!!</h3>
-          <div class="tc">
-            <a>00:00</a> Про хитовые биты на успешных семплах<br>
-            <a>03:30</a> Делаем семпл<br>
-            <a>12:18</a> Пишем драмку — снейр<br>
-            <a>18:06</a> Пишем драмку — хэты<br>
-            <a>23:12</a> Пишем драмку — кик<br>
-            <a>26:45</a> Пишем басс<br>
-            <a>32:27</a> Перкусии и разбавочки<br>
-            <a>35:35</a> Делаем структуру и переходы<br>
-            <a>40:34</a> Слушаем бит
-          </div>
-          <div class="meta"><span>📎 1.5 GB</span></div>
-        </div>
-      </article>
-      <article class="post">
-        <div class="thumb"><img src="img/lesson-8.jpg" alt="Урок 7 — перебиваем любой бит" loading="lazy" /><span class="play"></span></div>
-        <div class="body">
-          <h3>Урок 7. Перебиваем абсолютно любой бит в любом жанре с помощью ИИ! Генерация битов!</h3>
-          <div class="meta"><span>Ableton · пошагово</span></div>
-        </div>
-      </article>
-      <article class="post">
-        <div class="thumb"><img src="img/lesson-6.jpg" alt="Урок 5 — теория музыки" loading="lazy" /></div>
-        <div class="body">
-          <h3>Урок 5. Вся теория музыки за 20 минут</h3>
-          <div class="meta"><span>📎 1.6 GB</span></div>
-        </div>
-      </article>
-    </div>
-    <div class="swipe">← листай уроки →</div>
-  </div>
-</section>
-
-<!-- ============ 02 СТУДИЯ ============ -->
-<section class="prob" id="studio">
-  <div class="wrap">
-    <div class="ph rv"><span class="pn">Проблема 2 из 4</span><h2 class="display">Студия и оборудование</h2></div>
-    <div class="pain rv">Нет студии, микрофона и звуковой карты?</div>
-    <p class="solve rv">За <b>1 час</b> научишься записывать треки <b>на телефон</b> и обрабатывать их с помощью новых технологий, чтобы они звучали <b>как со студии</b>. Не веришь? Послушай сам:</p>
-
-    <div class="plug rv">
-      <span class="plug-tag">Новое · только у нас</span>
-      <h3 class="plug-h">Мы сделали свой ИИ‑плагин SVODILA, который сводит трек за&nbsp;30&nbsp;секунд</h3>
-      <p>Даже если записал на обычный диктофон телефона. Закинул запись в плагин, и через 30 секунд трек звучит как со студии. Все примеры ниже сведены именно так.</p>
-      <a class="plug-more" href="/plagin/">Посмотреть панель плагина →</a>
-    </div>
-
-    <div class="ab-grid">
-      <div class="ab rv" data-before="./5.mp3?v=2" data-after="./6.mp3" data-label-before="📱 Диктофон iPhone, без обработки" data-label-after="🤖 Наш ИИ‑плагин · 30 секунд">
-        <div class="ab-top">
-          <h3>Трек 01</h3>
-          <div class="switch"><button class="sw-before on" type="button">ДО</button><button class="sw-after" type="button">ПОСЛЕ</button></div>
-        </div>
-        <div class="ab-note">Записан на <b>диктофон айфона</b> и сведён <b>за 30 секунд</b> нашим плагином</div>
-        <div class="ab-body">
-          <button class="ab-play" type="button" aria-label="Воспроизвести">
-            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            <svg class="i-pause" viewBox="0 0 24 24" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
-          </button>
-          <div class="ab-mid">
-            <div class="ab-state">📱 Диктофон iPhone, без обработки</div>
-            <div class="ab-bar"><div class="ab-bar-inner"><div class="ab-fill"></div></div></div>
-          </div>
-          <div class="ab-time">0:00</div>
-        </div>
-      </div>
-      <div class="ab rv" data-before="./7.mp3" data-after="./8.mp3" data-label-before="📱 Диктофон iPhone, без обработки" data-label-after="🤖 Наш ИИ‑плагин · 30 секунд">
-        <div class="ab-top">
-          <h3>Трек 02</h3>
-          <div class="switch"><button class="sw-before on" type="button">ДО</button><button class="sw-after" type="button">ПОСЛЕ</button></div>
-        </div>
-        <div class="ab-note">Записан на <b>диктофон айфона</b> и сведён <b>за 30 секунд</b> нашим плагином</div>
-        <div class="ab-body">
-          <button class="ab-play" type="button" aria-label="Воспроизвести">
-            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            <svg class="i-pause" viewBox="0 0 24 24" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
-          </button>
-          <div class="ab-mid">
-            <div class="ab-state">📱 Диктофон iPhone, без обработки</div>
-            <div class="ab-bar"><div class="ab-bar-inner"><div class="ab-fill"></div></div></div>
-          </div>
-          <div class="ab-time">0:00</div>
-        </div>
-      </div>
-      <div class="ab rv" data-before="./1.mp3" data-after="./2.mp3" data-label-before="📱 Диктофон iPhone, без обработки" data-label-after="🤖 Наш ИИ‑плагин · 30 секунд">
-        <div class="ab-top">
-          <h3>Трек 03</h3>
-          <div class="switch"><button class="sw-before on" type="button">ДО</button><button class="sw-after" type="button">ПОСЛЕ</button></div>
-        </div>
-        <div class="ab-note">Записан на <b>диктофон айфона</b> и сведён <b>за 30 секунд</b> нашим плагином</div>
-        <div class="ab-body">
-          <button class="ab-play" type="button" aria-label="Воспроизвести">
-            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            <svg class="i-pause" viewBox="0 0 24 24" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
-          </button>
-          <div class="ab-mid">
-            <div class="ab-state">📱 Диктофон iPhone, без обработки</div>
-            <div class="ab-bar"><div class="ab-bar-inner"><div class="ab-fill"></div></div></div>
-          </div>
-          <div class="ab-time">0:00</div>
-        </div>
-      </div>
-      <div class="ab rv" data-before="./4.mp3" data-after="./3.mp3" data-label-before="📱 Диктофон iPhone, без обработки" data-label-after="🤖 Наш ИИ‑плагин · 30 секунд">
-        <div class="ab-top">
-          <h3>Трек 04</h3>
-          <div class="switch"><button class="sw-before on" type="button">ДО</button><button class="sw-after" type="button">ПОСЛЕ</button></div>
-        </div>
-        <div class="ab-note">Записан на <b>диктофон айфона</b> и сведён <b>за 30 секунд</b> нашим плагином</div>
-        <div class="ab-body">
-          <button class="ab-play" type="button" aria-label="Воспроизвести">
-            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            <svg class="i-pause" viewBox="0 0 24 24" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
-          </button>
-          <div class="ab-mid">
-            <div class="ab-state">📱 Диктофон iPhone, без обработки</div>
-            <div class="ab-bar"><div class="ab-bar-inner"><div class="ab-fill"></div></div></div>
-          </div>
-          <div class="ab-time">0:00</div>
-        </div>
+    <div class="h-vid">
+      <div class="post" id="post">
+        <video id="club" src="img/club.mp4" poster="img/club.jpg" width="900" height="720" autoplay muted loop playsinline preload="auto" aria-label="Что внутри закрытого клуба: уроки, плагины, Рифмовник, файлы"></video>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ============ 03 ТЕКСТ ============ -->
-<section class="prob" id="text">
-  <div class="wrap">
-    <div class="ph rv"><span class="pn">Проблема 3 из 4</span><h2 class="display">Текст</h2></div>
-    <div class="pain rv">Рифмы выходят кринжовыми? Не знаешь, что написать?</div>
-    <div class="rif">
-      <div class="phone rv"><video src="img/rifmovnik.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
-      <div>
-        <p class="solve rv">С текстом больше нет проблем. Я создал <b>Рифмовник</b> — он обучен на <b>всём русском рэпе</b> и подберёт идеальную рифму. Не кринжовую, а <b>крутую по звучанию</b>.</p>
-        <div class="chips rv" style="margin-top:18px">
-          <span><b>7 800+</b> рифм</span>
-          <span>ударения и созвучия</span>
-          <span>рифмы из настоящего рэпа</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 04 МОНЕТИЗАЦИЯ ============ -->
-<section class="prob" id="money">
-  <div class="wrap">
-    <div class="ph rv"><span class="pn">Проблема 4 из 4</span><h2 class="display">Монетизация</h2></div>
-    <div class="pain rv">Нет бюджета на продвижение? Не знаешь, сколько платят?</div>
-    <p class="solve rv">Научишься продвигать музыку <b>без вложений</b> и получать <b>хорошие стримы</b>. Выгрузка на площадки, продвижение, деньги со стримингов — всё на моём примере. Вот мои цифры:</p>
-    <div class="tstat rv">
-      <div class="tstat-h"><b>Моя статистика</b><span>данные дистрибьютора</span></div>
-      <div class="tstat-grid">
-        <div><span>Прослушивания</span><b>53 975 112</b></div>
-        <div><span>Со стримингов</span><b class="g">$24 816</b></div>
-      </div>
-      <div class="pay">
-        <div class="pay-h"><b>Сколько платят стриминги</b><span>по моей средней ставке ≈ $0,46 за 1 000 прослушиваний</span></div>
-        <div class="row"><span class="l">100 тыс.</span><div class="bar"><i style="--w:38%"></i></div><b>$46</b></div>
-        <div class="row"><span class="l">1 млн</span><div class="bar"><i style="--w:61%"></i></div><b>$460</b></div>
-        <div class="row"><span class="l">10 млн</span><div class="bar"><i style="--w:83%"></i></div><b>$4 600</b></div>
-        <div class="row me"><span class="l">53,9 млн<em>мои треки</em></span><div class="bar"><i style="--w:100%"></i></div><b>$24 816</b></div>
-      </div>
-    </div>
-</div>
-  </div>
-</section>
-
-<!-- ============ ВСЁ В TELEGRAM ============ -->
-<section class="sec">
-  <div class="wrap">
-    <h2 class="display rv">Всё уже лежит в Telegram</h2>
-    <p class="sub rv">Все программы, плагины и файлы — прямо в канале. Скачал и работаешь, ничего не нужно искать.</p>
-    <div class="tgbox rv">
-      <div class="files">
-        <div class="file"><span class="fi"><svg><use href="#folder"/></svg></span><div><b>Программы</b><span>всё, на чём я делаю треки</span></div></div>
-        <div class="file"><span class="fi"><svg><use href="#folder"/></svg></span><div><b>Плагины</b><span>для битов, вокала и сведения</span></div></div>
-        <div class="file"><span class="fi"><svg><use href="#note"/></svg></span><div><b>Сэмпл-паки</b><span>мои паки, собранные за 10 лет</span></div></div>
-        <div class="file"><span class="fi"><svg><use href="#file"/></svg></span><div><b>Пресеты</b><span>готовые цепочки на голос</span></div></div>
-        <div class="file"><span class="fi"><svg><use href="#file"/></svg></span><div><b>Гайды и шпаргалки</b><span>коротко по каждому шагу</span></div></div>
-        <div class="file"><span class="fi"><svg><use href="#file"/></svg></span><div><b>Видеоуроки</b><span>смотри с телефона или скачивай</span></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ПРОГРАММА ============ -->
-<section class="sec" id="lessons">
-  <div class="wrap">
-    <h2 class="display rv">Все уроки</h2>
-    <p class="sub rv">От первого бита до релиза и денег. Новые уроки выходят постоянно — они тоже твои.</p>
-    <div class="lessons">
-      <div class="lgroup rv">
-        <h4>Учимся делать нормальные биты с нуля</h4>
-        <div class="lesson"><i>1</i>Делаем хитовый бит с помощью ИИ! Учимся правильно воровать сначала!</div>
-        <div class="lesson"><i>2</i>Делаем хитовый бит с помощью ИИ! Секрет хитового семпла!!</div>
-        <div class="lesson"><i>3</i>Как заработать на таких битах? Делаем ещё 3 хитовых бита за 5 минут!!</div>
-        <div class="lesson"><i>4</i>Как делать уникальные сэмплы! Сделали 4 семпла и 1 бит!</div>
-      </div>
-      <div class="lgroup rv">
-        <h4>Теория музыки и ноты</h4>
-        <div class="lesson"><i>5</i>Вся теория музыки за 20 минут</div>
-        <div class="lesson"><i>6</i>Вытягиваем ноты баса с любого сэмпла</div>
-        <h4 style="margin-top:14px">Любые биты с помощью ИИ</h4>
-        <div class="lesson"><i>7</i>Перебиваем абсолютно любой бит в любом жанре с помощью ИИ! Генерация битов!</div>
-        <div class="lesson"><i>8</i>Бонус-урок! ИИ-плагины для создания битов!</div>
-      </div>
-      <div class="lgroup rv" style="grid-column:1/-1">
-        <h4>Запись, сведение, релиз и деньги</h4>
-        <div class="lesson"><i>9</i>Полный гайд по Suno! Хитовый семпл, любая ударка, любая генерация</div>
-        <div class="lesson"><i>10</i>Как записать трек на мобильный телефон</div>
-        <div class="lesson"><i>11</i>Сведение треков с помощью ИИ! Из записи на телефон — в студийную!</div>
-        <div class="lesson"><i>12</i>Делаем трек в любом жанре с любой обработкой!</div>
-        <div class="lesson"><i>13</i>Как сводить трек полностью через ИИ! Он делает всё за вас!</div>
-        <div class="lesson"><i>14</i>Мастеринг и ИИ-плагины для мастеринга</div>
-        <div class="lesson"><i>15</i>Как отгрузить трек на площадки и зарабатывать</div>
-        <div class="lesson"><i>16</i>Как делать ИИ-визуал и обложки</div>
-        <div class="lesson"><i>17</i>Как продвигать свои треки без рекламы? Сколько платят?</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ЦЕНА ============ -->
-<section class="sec" id="price">
-  <div class="wrap">
-    <div class="price-card rv">
-      <div class="display" style="font-size:clamp(22px,6vw,34px)">Полный комплект музыканта</div>
-      <div class="incl">
-        <div>Делаешь биты в любом жанре сам</div>
-        <div>Записываешь треки на телефон без студии</div>
-        <div>Рифмовник — рифмы из всего русского рэпа</div>
-        <div>Продвижение и монетизация без вложений</div>
-        <div>Все программы, плагины и сэмпл-паки</div>
-        <div>Все новые уроки — бесплатно</div>
-      </div>
-      <div class="vs">
-        <div><b>Бит</b>у битмейкера</div>
-        <div><b>Студия</b>за час записи</div>
-        <div><b>Сведение</b>у звукаря</div>
-      </div>
+    <div class="h-cta">
       <a class="btn big" href="https://t.me/vtrendevip_bot?start=site"><svg><use href="#tg"/></svg>Перейти в Telegram</a>
-      <div class="note">Это самый лёгкий и простой гайд во всём интернете</div>
+      <div class="stats">
+        <div><b>53 млн</b><span>прослушиваний</span></div>
+        <div><b class="g">$25K</b><span>со стримингов</span></div>
+        <div><b>6 мес</b><span>на всё это</span></div>
+      </div>
     </div>
+  </div>
+</section>
+
+<!-- ============ ЧТО ВНУТРИ: таймкоды как в посте, нажал — видео перемоталось ============ -->
+<section id="inside">
+  <div class="wrap">
+    <h2 class="display">Что внутри канала</h2>
+    <p class="sub">Нажми на строку, и видео покажет это место.</p>
+    <div class="chs">
+        <button type="button" class="ch" data-t="2.5"><i>00:02</i><span><b>Уроки по битам</b>хитовый бит с нуля или любой бит с помощью ИИ</span></button>
+        <button type="button" class="ch" data-t="6.2"><i>00:06</i><span><b>Уроки по сведению</b>сводим трек за 2 минуты</span></button>
+        <button type="button" class="ch" data-t="9"><i>00:09</i><span><b>Плагины</b>SVODILA для вокала и МАСТЕР для мастеринга</span></button>
+        <button type="button" class="ch" data-t="12.4"><i>00:12</i><span><b>Рифмовник</b>8 600+ рифм из настоящего рэпа</span></button>
+        <button type="button" class="ch" data-t="15.7"><i>00:15</i><span><b>Обзоры новых ИИ</b>что вышло и как этим делать музыку</span></button>
+        <button type="button" class="ch" data-t="19"><i>00:19</i><span><b>Файлы и программы</b>сэмпл-паки, пресеты, проекты битов</span></button>
+        <button type="button" class="ch" data-t="21.4"><i>00:21</i><span><b>Все уроки списком</b>смотришь с телефона или компьютера</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ДО / ПОСЛЕ ============ -->
+<section id="listen">
+  <div class="wrap">
+    <h2 class="display">Записано на телефон</h2>
+    <p class="sub">Треки 1 и 2 — диктофон айфона, сведены за 30 секунд нашим плагином SVODILA. Жми play и переключай.</p>
+    <div class="ab-grid">
+      <div class="ab" data-before="./5.mp3?v=2" data-after="./6.mp3" data-label-before="📱 Диктофон iPhone" data-label-after="🎛 SVODILA · 30 секунд">
+        <div class="ab-top">
+          <h3>Трек 1</h3>
+          <div class="switch"><button class="sw-before on" type="button">ДО</button><button class="sw-after" type="button">ПОСЛЕ</button></div>
+        </div>
+        <div class="ab-body">
+          <button class="ab-play" type="button" aria-label="Воспроизвести трек 1">
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+          <div class="ab-mid">
+            <div class="ab-state">📱 Диктофон iPhone</div>
+            <div class="ab-bar"><div class="ab-bar-inner"><div class="ab-fill"></div></div></div>
+          </div>
+          <div class="ab-time">0:00</div>
+        </div>
+      </div>
+      <div class="ab" data-before="./7.mp3" data-after="./8.mp3" data-label-before="📱 Диктофон iPhone" data-label-after="🎛 SVODILA · 30 секунд">
+        <div class="ab-top">
+          <h3>Трек 2</h3>
+          <div class="switch"><button class="sw-before on" type="button">ДО</button><button class="sw-after" type="button">ПОСЛЕ</button></div>
+        </div>
+        <div class="ab-body">
+          <button class="ab-play" type="button" aria-label="Воспроизвести трек 2">
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+          <div class="ab-mid">
+            <div class="ab-state">📱 Диктофон iPhone</div>
+            <div class="ab-bar"><div class="ab-bar-inner"><div class="ab-fill"></div></div></div>
+          </div>
+          <div class="ab-time">0:00</div>
+        </div>
+      </div>
+      <div class="ab" data-before="./1.mp3" data-after="./2.mp3" data-label-before="📱 Запись на телефон" data-label-after="🎧 После обработки">
+        <div class="ab-top">
+          <h3>Трек 3</h3>
+          <div class="switch"><button class="sw-before on" type="button">ДО</button><button class="sw-after" type="button">ПОСЛЕ</button></div>
+        </div>
+        <div class="ab-body">
+          <button class="ab-play" type="button" aria-label="Воспроизвести трек 3">
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+          <div class="ab-mid">
+            <div class="ab-state">📱 Запись на телефон</div>
+            <div class="ab-bar"><div class="ab-bar-inner"><div class="ab-fill"></div></div></div>
+          </div>
+          <div class="ab-time">0:00</div>
+        </div>
+      </div>
+    </div>
+    <a class="more" href="/plagin/">Посмотреть сам плагин →</a>
   </div>
 </section>
 
 <!-- ============ ВОПРОСЫ ============ -->
-<section class="sec">
+<section id="faq">
   <div class="wrap">
-    <h2 class="display rv">Вопросы</h2>
+    <h2 class="display">Коротко о важном</h2>
     <div class="faq">
-      <details class="rv"><summary>Это генерация треков нейросетью?</summary><p>Нет. Трек делаешь ты: твой голос, твой текст, твой бит. Нейросети в клубе — это инструменты, как плагины: помогают сделать сэмпл, свести или нарисовать обложку. А звучать будешь ты.</p></details>
-      <details class="rv"><summary>У меня ноль опыта. Потяну?</summary><p>Да. Всё разжёвано с нуля и по шагам: теорию музыки закроешь за 20 минут, дальше — бит, запись, текст, релиз.</p></details>
-      <details class="rv"><summary>Что нужно из техники?</summary><p>Телефон для записи и компьютер для битов. Микрофон, звуковая карта и студия не нужны.</p></details>
-      <details class="rv"><summary>Где проходят уроки?</summary><p>В закрытом Telegram-канале. Смотришь с телефона или компьютера, все файлы скачиваешь там же.</p></details>
-      <details class="rv"><summary>Как получить плагин и уроки?</summary><p>Переходи в Telegram-бота по кнопке на сайте. Там плагин, все уроки и материалы.</p></details>
-      <details class="rv"><summary>Реально на этом заработать?</summary><p>Да: стриминги, продажа битов, сведение на заказ. Я показываю всё на своих цифрах. Результат зависит от тебя и твоей практики.</p></details>
+      <details><summary>У меня ноль опыта. Потяну?</summary><p>Да. Начинаем с установки программы, дальше по шагам: бит, запись, сведение.</p></details>
+      <details><summary>Что нужно из техники?</summary><p>Компьютер и любой микрофон. Вместо микрофона подойдёт даже мобильный телефон!</p></details>
+      <details><summary>Это генерация треков нейросетью?</summary><p>Нет. Голос, текст и трек твои. Нейросети здесь только инструмент.</p></details>
     </div>
   </div>
 </section>
 
-<!-- ============ ФИНАЛ ============ -->
 <section class="final">
   <div class="wrap">
-    <h2 class="display rv">Стань рэпером. Сегодня.</h2>
-    <p class="rv">Биты, студия, текст и деньги — всё в одном Telegram-канале.</p>
-    <a class="btn big rv" href="https://t.me/vtrendevip_bot?start=site"><svg><use href="#tg"/></svg>СКАЧАТЬ ПЛАГИН и УРОКИ</a>
+    <h2 class="display">Бит, запись, сведение. Всё внутри, забирай</h2>
+    <a class="btn big" href="https://t.me/vtrendevip_bot?start=site"><svg><use href="#tg"/></svg>СКАЧАТЬ ПЛАГИН и УРОКИ</a>
   </div>
 </section>
 
@@ -564,14 +285,19 @@ html:not(.js) .rv{opacity:1;transform:none}
   </div>
 </footer>
 
-
 <script>
-// появление блоков при прокрутке
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-// страховка: если наблюдатель не сработал, показываем по прокрутке
-const revealCheck=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*0.95)el.classList.add('in')});
-addEventListener('scroll',revealCheck,{passive:true});addEventListener('load',revealCheck);
+// видео канала: подсветка главы, перемотка по таймкоду
+const vid=document.getElementById('club'),chs=[...document.querySelectorAll('.ch')];
+vid.addEventListener('timeupdate',()=>{
+  let cur=null;chs.forEach(c=>{if(vid.currentTime>=c.dataset.t-.4)cur=c});
+  chs.forEach(c=>c.classList.toggle('on',c===cur));
+});
+chs.forEach(c=>c.addEventListener('click',()=>{
+  vid.currentTime=+c.dataset.t;vid.play().catch(()=>{});
+  const top=document.getElementById('post').getBoundingClientRect().top+scrollY-76;
+  scrollTo({top:Math.max(0,top)});
+}));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){vid.removeAttribute('autoplay');vid.pause();vid.controls=true}
 
 // плееры «до/после» с переключением на лету
 const units=[];
