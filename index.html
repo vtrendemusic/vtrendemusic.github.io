@@ -123,6 +123,12 @@ h2{font-size:clamp(27px,7vw,42px)}
 .ab-note b{color:#fff}
 
 
+.demo{position:relative;margin-top:18px;border-radius:var(--r);overflow:hidden;background:#000;border:1px solid var(--line)}
+.demo video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.demo-play{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;display:flex;align-items:center;gap:10px;padding:14px 22px 14px 16px;border:0;border-radius:999px;background:#fff;color:#0e1621;font:700 16px/1 Inter,sans-serif;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.demo-play svg{width:26px;height:26px;fill:currentColor}
+.demo.on .demo-play{display:none}
+.ex-h{font-size:clamp(22px,5.5vw,30px);margin-top:34px}
 .more{display:inline-block;margin-top:14px;color:var(--link);font-weight:600}
 
 /* ---------- вопросы и финал ---------- */
@@ -195,7 +201,13 @@ footer a{color:var(--link)}
 <!-- ============ ДО / ПОСЛЕ ============ -->
 <section id="listen">
   <div class="wrap">
-    <h2 class="display">Записано на телефон</h2>
+    <h2 class="display">Как работает плагин</h2>
+    <p class="sub">Выбираешь любой пресет, и одним кликом плагин сведёт твой трек до идеального качества!! Даже если трек записан на телефон! Смотри, как это работает, на видео:</p>
+    <div class="demo" id="demo">
+      <video id="demoVid" src="img/svodila.mp4" poster="img/svodila.jpg" width="1280" height="720" playsinline preload="metadata" aria-label="Плагин SVODILA: звук без обработки и с плагином"></video>
+      <button class="demo-play" type="button" aria-label="Смотреть видео со звуком"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Смотреть со звуком</span></button>
+    </div>
+    <h3 class="display ex-h">Аудиопримеры</h3>
     <p class="sub">Все треки записаны на телефон и сведены нашим плагином SVODILA за 30 секунд. Жми play и переключай.</p>
     <div class="ab-grid">
       <div class="ab" data-before="./5.mp3?v=2" data-after="./6.mp3" data-label-before="📱 Запись на телефон" data-label-after="🎛 SVODILA · 30 секунд">
@@ -301,6 +313,11 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){vid.removeAttribute('
 
 // плееры «до/после» с переключением на лету
 const units=[];
+// видео плагина: со звуком по кнопке, глушит аудиопримеры и наоборот
+const demo=document.getElementById('demo'),dv=document.getElementById('demoVid');
+demo.querySelector('.demo-play').addEventListener('click',()=>{dv.controls=true;dv.play().catch(()=>{})});
+const dvUnit={pauseAll(){dv.pause()}};units.push(dvUnit);
+dv.addEventListener('play',()=>{demo.classList.add('on');dv.controls=true;units.forEach(u=>{if(u!==dvUnit)u.pauseAll()})});
 document.querySelectorAll('.ab').forEach(ab=>{
   const a={before:new Audio(ab.dataset.before),after:new Audio(ab.dataset.after)};
   a.before.preload='metadata';a.after.preload='metadata';
