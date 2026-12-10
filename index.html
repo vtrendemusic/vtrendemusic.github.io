@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 <style>
 /* ---------- темы ---------- */
 :root{
@@ -30,7 +31,7 @@
   --tg-wall:radial-gradient(circle at 20% 15%,#e9eff5 0 2px,transparent 3px) 0 0/34px 34px,radial-gradient(circle at 70% 60%,#e9eff5 0 2px,transparent 3px) 0 0/46px 46px,#dfe7ef;
   --out:#2aabee; --out-ink:#fff; --in:#ffffff; --in-ink:#0d0d12;
   --shadow:0 30px 80px -30px rgba(40,30,120,.25);
-  --num:#0d0d12; --money:#14a44d;
+  --icon:#4f4f63; --num:#0d0d12; --money:#14a44d;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -43,6 +44,11 @@ img,video{display:block;max-width:100%}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;font-size:17px;padding:16px 26px;border-radius:999px;transition:transform .15s,background .2s;white-space:nowrap}
 .btn:hover{transform:translateY(-1px);background:var(--accent2)}
 .btn svg{width:20px;height:20px;fill:currentColor}
+.btn .fa-telegram{font-size:20px}
+.fa-solid{font-size:.95em}
+.vlab i,.seg i{margin-right:3px}
+.vlab i{color:var(--icon)}
+.txt>.fa-bolt{color:var(--icon)}
 .btn.sm{font-size:15px;padding:10px 18px}
 
 /* шапка */
@@ -98,13 +104,16 @@ header{position:relative;z-index:20;background:var(--bg);padding-top:env(safe-ar
 
 /* плавающие плашки вокруг телефона */
 .float{position:absolute;z-index:4;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:14px;font-weight:600;box-shadow:0 12px 30px -12px rgba(0,0,0,.25);white-space:nowrap;animation:bob 6s ease-in-out infinite}
+.float>i{color:var(--icon);margin-right:4px}
 .float small{display:block;font-weight:500;color:var(--muted);font-size:12px}
 .f1{left:-150px;top:18%}.f2{right:-160px;top:40%;animation-delay:-2s}.f3{left:-130px;top:68%;animation-delay:-4s}
 @keyframes bob{50%{transform:translateY(-8px)}}
 @media(max-width:760px){.float{display:none}}
 
 /* секции */
-section{padding:96px 0}
+section{padding:96px 0;position:relative;overflow:hidden}
+section>.wrap{position:relative;z-index:1}
+.bgfx{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
 .sec-head{text-align:center;max-width:820px;margin:0 auto 44px}
 .sec-head h2{font-size:clamp(34px,6.2vw,64px)}
 .sec-head p{margin-top:20px;font-size:clamp(17px,2vw,20px);color:var(--muted)}
@@ -156,7 +165,7 @@ section{padding:96px 0}
 .list{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden}
 .row{display:flex;gap:16px;padding:18px 20px;align-items:flex-start}
 .row+.row{border-top:1px solid var(--line)}
-.ic{width:40px;height:40px;border-radius:11px;flex:none;display:grid;place-items:center;font-size:20px}
+.ic{width:40px;height:40px;border-radius:11px;flex:none;display:grid;place-items:center;font-size:17px;background:rgba(13,13,18,.05);color:var(--icon)}
 .row b{display:block;font-size:17px;margin-bottom:2px}
 .row p{color:var(--muted);font-size:15.5px;line-height:1.45}
 
@@ -189,21 +198,21 @@ footer a{color:var(--muted)}
 
 <header><div class="wrap nav">
   <a class="logo" href="#"><i>S</i>СУПЕР ГАЙД</a>
-  <a class="btn sm" href="https://t.me/vtrendevip_bot?start=site"><svg><use href="#tg"/></svg>Перейти</a>
+  <a class="btn sm" href="https://t.me/vtrendevip_bot?start=site"><i class="fa-brands fa-telegram"></i>Перейти</a>
 </div></header>
 
 <main>
-<section class="hero"><div class="wrap">
+<section class="hero"><canvas class="bgfx" data-fx="bubbles" aria-hidden="true"></canvas><div class="wrap">
   <div>
     <h1 class="h">Один Telegram&#8209;канал, в&nbsp;котором есть <em>всё</em></h1>
     <p class="lead">Научишься делать <b>любые биты за 1 час</b> и <b>сводить треки за пару минут</b>. Все плагины, ИИ-программы и уроки. Бустанёшь прослушивания без рекламы и продвижения.</p>
-    <a class="btn" href="https://t.me/vtrendevip_bot?start=site"><svg><use href="#tg"/></svg>Скачать плагин и уроки</a>
+    <a class="btn" href="https://t.me/vtrendevip_bot?start=site"><i class="fa-brands fa-telegram"></i>Скачать плагин и уроки</a>
   </div>
 
   <div class="hero-stage">
-    <div class="float f1">🎹 Бит за 1 час<small>уроки с нуля</small></div>
-    <div class="float f2">🎛 Сведение одной кнопкой<small>плагин SVODILA</small></div>
-    <div class="float f3">✍️ Рифмовник<small>обучен на русском рэпе</small></div>
+    <div class="float f1"><i class="fa-solid fa-music"></i> Бит за 1 час<small>уроки с нуля</small></div>
+    <div class="float f2"><i class="fa-solid fa-sliders"></i> Сведение одной кнопкой<small>плагин SVODILA</small></div>
+    <div class="float f3"><i class="fa-solid fa-pen-nib"></i> Рифмовник<small>обучен на русском рэпе</small></div>
     <div class="phone" aria-label="Что внутри Telegram-канала">
       <div class="screen">
         <div class="island"></div>
@@ -217,13 +226,13 @@ footer a{color:var(--muted)}
             <div class="file"><i>↓</i><div><b>Trap Pack</b><span>300 сэмплов</span></div></div>
             <div class="file"><i>↓</i><div><b>Memphis Pack</b><span>100 сэмплов</span></div></div>
           </div><div class="meta">12:30</div></div>
-          <div class="post"><div class="media"><img src="img/svodila.jpg" alt=""><span class="play"></span></div><div class="txt">😱 <b>Сведение одной кнопкой!</b> Пресеты в стиле разных артистов — выбрал и трек сведён</div><div class="meta">14:12</div></div>
+          <div class="post"><div class="media"><img src="img/svodila.jpg" alt=""><span class="play"></span></div><div class="txt"><i class="fa-solid fa-bolt"></i> <b>Сведение одной кнопкой!</b> Пресеты в стиле разных артистов — выбрал и трек сведён</div><div class="meta">14:12</div></div>
           <div class="post"><div class="rif"><b>Рифмовник</b><div class="muted" style="font-size:12px;color:var(--tg-muted)">1317 гнёзд · 8609 рифм</div><div class="in">кайф</div></div><div class="meta">15:40</div></div>
           <div class="post"><div class="media"><img src="img/lesson-6.jpg" alt=""><span class="chip">44:18</span><span class="play"></span></div><div class="txt"><b>УРОК 3.</b> Секрет хитового сэмпла!!</div><div class="meta">18:22</div></div>
           <div class="post"><div class="files">
-            <div class="file"><i>🎛</i><div><b>SVODILA</b><span>плагин для сведения</span></div></div>
-            <div class="file"><i>🎚</i><div><b>МАСТЕР</b><span>плагин для мастеринга</span></div></div>
-            <div class="file"><i>♪</i><div><b>Проект бита</b><span>Ableton 12</span></div></div>
+            <div class="file"><i><i class="fa-solid fa-sliders"></i></i><div><b>SVODILA</b><span>плагин для сведения</span></div></div>
+            <div class="file"><i><i class="fa-solid fa-wave-square"></i></i><div><b>МАСТЕР</b><span>плагин для мастеринга</span></div></div>
+            <div class="file"><i><i class="fa-solid fa-music"></i></i><div><b>Проект бита</b><span>Ableton 12</span></div></div>
           </div><div class="meta">19:05</div></div>
           <div class="post"><div class="txt"><span class="tag">#новость</span> <b>Кто работает с SUNO и генерирует биты или сэмплы — вышла ИМБА</b></div><div class="meta">20:47</div></div>
           <div class="post"><div class="media"><img src="img/lesson-8.jpg" alt=""><span class="chip">34:45</span><span class="play"></span></div><div class="txt"><b>УРОК 11.</b> Сводим любой трек за 2 минуты!</div><div class="meta">21:15</div></div>
@@ -234,7 +243,7 @@ footer a{color:var(--muted)}
   </div>
 </div></section>
 
-<section class="alt" id="plugin"><div class="wrap">
+<section class="alt" id="plugin"><canvas class="bgfx" data-fx="waves" aria-hidden="true"></canvas><div class="wrap">
   <div class="sec-head">
     <h2 class="h">Как работает плагин</h2>
     <p>Выбираешь любой пресет — и <b>одним кликом плагин сведёт твой трек</b> до идеального качества. Даже если трек записан на телефон! Смотри, как это работает:</p>
@@ -250,7 +259,7 @@ footer a{color:var(--muted)}
   </div>
 </div></section>
 
-<section id="promo"><div class="wrap">
+<section id="promo"><canvas class="bgfx" data-fx="growth" aria-hidden="true"></canvas><div class="wrap">
   <div class="sec-head">
     <h2 class="h">Продвижение музыки</h2>
     <p>Научишься набирать <b>миллионные прослушивания с помощью ИИ-инструментов</b>. Без рекламы, таргета и прочих сомнительных способов, которые уже не работают.</p>
@@ -270,18 +279,18 @@ footer a{color:var(--muted)}
   </div>
 </div></section>
 
-<section class="alt" id="more"><div class="wrap">
+<section class="alt" id="more"><canvas class="bgfx" data-fx="neural" aria-hidden="true"></canvas><div class="wrap">
   <div class="sec-head"><h2 class="h">Что ещё внутри</h2><p>Наши ИИ-разработки и всё, что нужно, чтобы делать музыку самому.</p></div>
   <div class="list">
-    <div class="row"><div class="ic" style="background:#ffe7a3">✍️</div><div><b>Рифмовник</b><p>Наш ИИ, обученный на текстах всего русского рэпа. Помогает писать тексты и подбирает рифму по созвучию, а не просто по окончанию слов.</p></div></div>
-    <div class="row"><div class="ic" style="background:#cfe9ff">🎚</div><div><b>Плагин для мастеринга</b><p>Мастерит твои треки бесплатно и лучше платных сервисов.</p></div></div>
-    <div class="row"><div class="ic" style="background:#e3dcff">🤖</div><div><b>Обзоры новых ИИ и программ</b><p>Всё самое современное для музыки — разбираем сразу, как выходит.</p></div></div>
-    <div class="row"><div class="ic" style="background:#d6f5dc">🎓</div><div><b>Уроки</b><p>Биты, установка программ и плагинов, продвижение музыки — пошагово.</p></div></div>
-    <div class="row"><div class="ic" style="background:#ffd9d2">🔄</div><div><b>Постоянные обновления</b><p>Канал обновляется постоянно, так же как и наши плагины.</p></div></div>
+    <div class="row"><div class="ic"><i class="fa-solid fa-pen-nib"></i></div><div><b>Рифмовник</b><p>Наш ИИ, обученный на текстах всего русского рэпа. Помогает писать тексты и подбирает рифму по созвучию, а не просто по окончанию слов.</p></div></div>
+    <div class="row"><div class="ic"><i class="fa-solid fa-wave-square"></i></div><div><b>Плагин для мастеринга</b><p>Мастерит твои треки бесплатно и лучше платных сервисов.</p></div></div>
+    <div class="row"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><b>Обзоры новых ИИ и программ</b><p>Всё самое современное для музыки — разбираем сразу, как выходит.</p></div></div>
+    <div class="row"><div class="ic"><i class="fa-solid fa-graduation-cap"></i></div><div><b>Уроки</b><p>Биты, установка программ и плагинов, продвижение музыки — пошагово.</p></div></div>
+    <div class="row"><div class="ic"><i class="fa-solid fa-rotate"></i></div><div><b>Постоянные обновления</b><p>Канал обновляется постоянно, так же как и наши плагины.</p></div></div>
   </div>
 </div></section>
 
-<section id="faq"><div class="wrap">
+<section id="faq"><canvas class="bgfx" data-fx="typing" aria-hidden="true"></canvas><div class="wrap">
   <div class="sec-head"><h2 class="h">Коротко о важном</h2></div>
   <div class="faq">
     <details open><summary>У меня ноль опыта. Потяну?</summary><div class="ans">Да. Начинаем с установки программы, дальше по шагам: бит, запись, сведение.</div></details>
@@ -290,9 +299,9 @@ footer a{color:var(--muted)}
   </div>
 </div></section>
 
-<section class="final alt"><div class="wrap">
+<section class="final alt"><canvas class="bgfx" data-fx="rings" aria-hidden="true"></canvas><div class="wrap">
   <h2 class="h">Бит, запись, сведение. Всё внутри, забирай</h2>
-  <a class="btn" href="https://t.me/vtrendevip_bot?start=site"><svg><use href="#tg"/></svg>СКАЧАТЬ ПЛАГИН и УРОКИ</a>
+  <a class="btn" href="https://t.me/vtrendevip_bot?start=site"><i class="fa-brands fa-telegram"></i>СКАЧАТЬ ПЛАГИН и УРОКИ</a>
 </div></section>
 </main>
 
@@ -301,6 +310,70 @@ footer a{color:var(--muted)}
 
 
 <script>
+// фоновые канвасы: по одному тематическому на блок. Рисуют только когда блок на экране, ~30 к/с,
+// плотность зависит от площади, на «меньше движения» — один статичный кадр
+(()=>{
+  const INK='13,13,18',ACC='42,171,238',TAU=Math.PI*2;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+  const FX={
+    // hero: сообщения всплывают как в чате
+    bubbles:{init(f){const n=Math.round(Math.min(18,f.w*f.h/52000)+4);f.b=Array.from({length:n},()=>this.mk(f,rnd(0,f.h)))},
+      mk(f,y){const w=rnd(46,120);return{x:rnd(0,f.w-w),y:y??f.h+30,w,h:rnd(22,34),v:rnd(6,14),out:Math.random()<.4}},
+      draw(f,c,dt){for(const b of f.b){b.y-=b.v*dt;if(b.y<-40)Object.assign(b,this.mk(f));
+        const a=Math.min(1,(f.h-b.y)/120,(b.y+40)/160)*.09;c.lineWidth=1.2;
+        c.strokeStyle=`rgba(${b.out?ACC:INK},${a*(b.out?1.6:1)})`;rr(c,b.x,b.y,b.w,b.h,b.h/2.2);c.stroke()}}},
+    // плагин: «сырая» волна и сведённая
+    waves:{init(f){f.t=0},draw(f,c,dt){f.t+=dt;const t=f.t,W=f.w,H=f.h,step=W>800?6:8;
+      const line=(yc,amp,col,a,raw)=>{c.beginPath();for(let x=0;x<=W;x+=step){
+        const env=Math.sin(x/W*Math.PI);let y=Math.sin(x*.012+t*.9)*.6+Math.sin(x*.031-t*1.4)*.4;
+        if(raw)y+=Math.sin(x*.17+t*3)*.35*Math.sin(x*.004+t*.3);
+        c.lineTo(x,yc+y*amp*env)}c.strokeStyle=`rgba(${col},${a})`;c.lineWidth=1.4;c.stroke()};
+      line(H*.22,H*.06,INK,.08,true);line(H*.22,H*.045,INK,.05,true);
+      line(H*.86,H*.05,ACC,.16,false);line(H*.86,H*.035,ACC,.09,false)}},
+    // продвижение: сетка, кривая роста и всплывающие точки-стримы
+    growth:{init(f){f.t=0;f.p=Array.from({length:Math.round(Math.min(40,f.w/22))},()=>({x:rnd(0,f.w),y:rnd(0,f.h),v:rnd(10,26),r:rnd(1,2.2)}))},
+      draw(f,c,dt){f.t+=dt;const W=f.w,H=f.h,g=W>800?80:56;c.strokeStyle=`rgba(${INK},.035)`;c.lineWidth=1;c.beginPath();
+        for(let x=g/2;x<W;x+=g){c.moveTo(x,0);c.lineTo(x,H)}for(let y=g/2;y<H;y+=g){c.moveTo(0,y);c.lineTo(W,y)}c.stroke();
+        const k=(f.t%14)/10,pr=Math.min(1,k),fade=k>1?1-(k-1)/.4:1,N=60;c.beginPath();
+        for(let i=0;i<=N*pr;i++){const u=i/N,x=W*u,y=H*(.92-.78*Math.pow(u,2.2))+Math.sin(u*22)*H*.012;i?c.lineTo(x,y):c.moveTo(x,y)}
+        c.strokeStyle=`rgba(${ACC},${.2*fade})`;c.lineWidth=2;c.stroke();
+        for(const p of f.p){p.y-=p.v*dt;if(p.y<-5){p.y=H+5;p.x=rnd(0,W)}c.fillStyle=`rgba(${INK},${.07*Math.min(1,p.y/H*2)})`;c.beginPath();c.arc(p.x,p.y,p.r,0,TAU);c.fill()}}},
+    // ИИ-разработки: нейросеть
+    neural:{init(f){const n=Math.round(Math.min(34,f.w*f.h/28000)+8);f.n=Array.from({length:n},()=>({x:rnd(0,f.w),y:rnd(0,f.h),vx:rnd(-9,9),vy:rnd(-9,9)}));f.t=0},
+      draw(f,c,dt){f.t+=dt;const n=f.n,L=Math.min(170,f.w/5);for(const p of n){p.x+=p.vx*dt;p.y+=p.vy*dt;
+          if(p.x<0||p.x>f.w)p.vx*=-1;if(p.y<0||p.y>f.h)p.vy*=-1}
+        c.lineWidth=1;for(let i=0;i<n.length;i++)for(let j=i+1;j<n.length;j++){const dx=n[i].x-n[j].x,dy=n[i].y-n[j].y,d=Math.hypot(dx,dy);
+          if(d<L){c.strokeStyle=`rgba(${INK},${(1-d/L)*.08})`;c.beginPath();c.moveTo(n[i].x,n[i].y);c.lineTo(n[j].x,n[j].y);c.stroke()}}
+        n.forEach((p,i)=>{const pulse=.5+.5*Math.sin(f.t*1.3+i);c.fillStyle=i%5?`rgba(${INK},.12)`:`rgba(${ACC},${.18+.2*pulse})`;c.beginPath();c.arc(p.x,p.y,i%5?2:2.6,0,TAU);c.fill()})}},
+    // FAQ: «печатает…»
+    typing:{init(f){const n=Math.round(Math.min(14,f.w*f.h/60000)+3);f.d=Array.from({length:n},()=>({x:rnd(20,f.w-60),y:rnd(20,f.h-30),o:rnd(0,TAU),s:rnd(.8,1.3)}));f.t=0},
+      draw(f,c,dt){f.t+=dt;for(const d of f.d){const life=.5+.5*Math.sin(f.t*.35+d.o);if(life<.05)continue;
+        c.strokeStyle=`rgba(${INK},${.06*life})`;c.lineWidth=1;rr(c,d.x,d.y,44*d.s,22*d.s,11*d.s);c.stroke();
+        for(let k=0;k<3;k++){const j=.5+.5*Math.sin(f.t*5-k*.9+d.o);c.fillStyle=`rgba(${ACC},${(.08+.22*j)*life})`;
+          c.beginPath();c.arc(d.x+(13+k*9)*d.s,d.y+11*d.s-j*2,2.4*d.s,0,TAU);c.fill()}}}},
+    // финал: волны звука из колонки
+    rings:{init(f){f.t=0},draw(f,c,dt){f.t+=dt;const cx=f.w/2,cy=f.h/2,R=Math.hypot(cx,cy);c.lineWidth=1.4;
+      for(let i=0;i<6;i++){const u=((f.t*.07+i/6)%1),r=u*R;c.strokeStyle=`rgba(${i%2?INK:ACC},${(1-u)*(i%2?.07:.14)})`;c.beginPath();c.arc(cx,cy,r,0,TAU);c.stroke()}}}
+  };
+  const list=[...document.querySelectorAll('canvas.bgfx')].map(cv=>({cv,c:cv.getContext('2d'),fx:FX[cv.dataset.fx],on:false,w:0,h:0}));
+  const size=f=>{const r=f.cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,innerWidth<700?1.5:2);
+    if(!r.width)return;f.w=r.width;f.h=r.height;f.cv.width=Math.round(f.w*dpr);f.cv.height=Math.round(f.h*dpr);f.c.setTransform(dpr,0,0,dpr,0,0);f.fx.init(f);if(still)frame(f,0)};
+  const frame=(f,dt)=>{f.c.clearRect(0,0,f.w,f.h);f.fx.draw(f,f.c,dt)};
+  list.forEach(size);
+  let rw=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-rw)<2)return;rw=innerWidth;list.forEach(size)});
+  if(still)return;
+  let last=0,raf=0;
+  const loop=t=>{raf=0;const dt=last?Math.min((t-last)/1000,.1):0;
+    if(dt===0||dt>=.031){last=t;for(const f of list)if(f.on&&f.w)frame(f,dt)}
+    if(list.some(f=>f.on)&&!document.hidden)raf=requestAnimationFrame(loop);else last=0};
+  const kick=()=>{if(!raf&&!document.hidden&&list.some(f=>f.on))raf=requestAnimationFrame(loop)};
+  if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{const f=list.find(x=>x.cv===e.target);f.on=e.isIntersecting});kick()},{rootMargin:'80px'});list.forEach(f=>io.observe(f.cv))}
+  else{list.forEach(f=>f.on=true);kick()}
+  document.addEventListener('visibilitychange',kick);
+})();
+
 // бесконечная лента в телефоне
 // крутим через scrollTop, а не CSS-анимацию: в браузере Telegram на iPhone анимированный слой
 // после прокрутки страницы иногда не перерисовывался (пустые места в ленте)
@@ -322,8 +395,8 @@ Promise.resolve({"1":[12,13,12,14,39,85,73,100,80,80,51,60,39,26,62,46,32,54,51,
   const unlockIOS=()=>{if(sil)return;sil=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=');sil.loop=true;sil.setAttribute('playsinline','');sil.play().catch(()=>{})};
   const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
   document.querySelectorAll('.voice').forEach(v=>{
-    v.innerHTML=`<div class="vbub"><button class="vplay" aria-label="Слушать"></button><div class="vmain"><div class="wave"></div><div class="vinfo"><b class="vlab">📱 Запись на телефон</b><span class="vt">0:00</span></div></div></div>
-      <div class="seg"><button class="on" data-m="a">📱 Телефон</button><button data-m="b">🎛 После плагина</button></div>`;
+    v.innerHTML=`<div class="vbub"><button class="vplay" aria-label="Слушать"></button><div class="vmain"><div class="wave"></div><div class="vinfo"><b class="vlab"><i class="fa-solid fa-mobile-screen-button"></i> Запись на телефон</b><span class="vt">0:00</span></div></div></div>
+      <div class="seg"><button class="on" data-m="a"><i class="fa-solid fa-mobile-screen-button"></i> Телефон</button><button data-m="b"><i class="fa-solid fa-sliders"></i> После плагина</button></div>`;
     const wave=v.querySelector('.wave'),btn=v.querySelector('.vplay'),lab=v.querySelector('.vlab'),vt=v.querySelector('.vt'),segs=[...v.querySelectorAll('.seg button')];
     let mode='a',buf=null,loading=null,src=[],gain=null,playing=false,offset=0,t0=0,raf=0;
     const dur=()=>buf?buf[mode].duration:0;
@@ -354,7 +427,7 @@ Promise.resolve({"1":[12,13,12,14,39,85,73,100,80,80,51,60,39,26,62,46,32,54,51,
     };
     v.pause=pause;
     segs.forEach(s=>s.onclick=()=>{if(s.dataset.m===mode)return;mode=s.dataset.m;segs.forEach(x=>x.classList.toggle('on',x===s));
-      lab.textContent=mode==='a'?'📱 Запись на телефон':'🎛 Сведено плагином';
+      lab.innerHTML=mode==='a'?'<i class="fa-solid fa-mobile-screen-button"></i> Запись на телефон':'<i class="fa-solid fa-sliders"></i> Сведено плагином';
       if(playing&&gain){const t=ctx.currentTime;['a','b'].forEach(k=>{gain[k].gain.setTargetAtTime(k===mode?1:0,t,.012)})}
       draw()});
     wave.onclick=e=>{if(!buf)return;const r=wave.getBoundingClientRect();offset=Math.max(0,(e.clientX-r.left)/r.width)*dur();
