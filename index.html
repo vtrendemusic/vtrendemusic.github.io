@@ -392,7 +392,12 @@ footer a{color:var(--muted)}
 Promise.resolve({"1":[12,13,12,14,39,85,73,100,80,80,51,60,39,26,62,46,32,54,51,39,30,31,21,40,48,43,50,29,24,53,55,50,28,62,53,50,75,61,59,61,56,33,43,92,69,25],"2":[15,17,16,21,54,65,63,63,78,88,89,75,42,76,80,59,60,77,15,13,21,13,59,83,68,39,21,14,89,79,53,63,82,67,43,100,42,17,21,12,24,67,63,64,61,32],"5":[12,34,37,55,94,87,91,75,88,91,78,53,70,68,71,73,88,89,90,94,90,87,72,89,92,89,78,83,50,21,52,44,72,69,88,100,73,89,60,72,87,90,91,84,84,81],"6":[12,21,20,57,100,80,87,79,83,83,75,46,67,64,64,64,77,90,88,89,88,85,61,71,89,87,77,77,49,18,22,23,73,64,71,93,75,85,49,64,80,86,79,79,88,84],"7":[12,13,40,24,25,27,29,23,47,31,25,34,54,100,22,19,25,21,50,24,20,29,35,44,12,12,15,40,50,48,29,25,33,53,51,67,24,28,30,37,47,29,36,34,52,24],"8":[63,69,89,63,61,72,66,65,77,68,66,73,72,100,37,53,66,56,90,49,55,69,70,67,12,24,59,72,74,83,61,61,76,76,70,87,44,59,61,63,77,61,67,68,75,43]}).then(P=>{
   let ctx=null,current=null,sil=null;
   // iOS: Web Audio молчит при беззвучном режиме — тихий <audio> переключает сессию в режим воспроизведения
-  const unlockIOS=()=>{if(sil)return;sil=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=');sil.loop=true;sil.setAttribute('playsinline','');sil.play().catch(()=>{})};
+  // Только iPhone/iPad. Файл тишины длиной 1 с: пустой (0 с) файл с loop в Chrome зацикливался тысячи раз в секунду и вешал вкладку
+  const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const unlockIOS=()=>{if(sil||!IOS)return;const n=8000,b=new ArrayBuffer(44+n),d=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)d.setUint8(o+i,t.charCodeAt(i))};
+    w(0,'RIFF');d.setUint32(4,36+n,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,'data');d.setUint32(40,n,true);
+    for(let i=0;i<n;i++)d.setUint8(44+i,128);
+    sil=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));sil.loop=true;sil.setAttribute('playsinline','');sil.play().catch(()=>{})};
   const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
   document.querySelectorAll('.voice').forEach(v=>{
     v.innerHTML=`<div class="vbub"><button class="vplay" aria-label="Слушать"></button><div class="vmain"><div class="wave"></div><div class="vinfo"><b class="vlab"><i class="fa-solid fa-mobile-screen-button"></i> Запись на телефон</b><span class="vt">0:00</span></div></div></div>
@@ -418,14 +423,19 @@ Promise.resolve({"1":[12,13,12,14,39,85,73,100,80,80,51,60,39,26,62,46,32,54,51,
     }
     btn.onclick=async()=>{
       if(playing)return pause();
+      if(btn.classList.contains('on')){btn.classList.remove('on');return}
       ctx=ctx||window.__vctx||(window.__vctx=new (window.AudioContext||window.webkitAudioContext)());
       try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
       unlockIOS();
-      if(ctx.state==='suspended')await ctx.resume();
       if(current&&current!==v)current.pause();current=v;
-      btn.classList.add('on');await load();start();
+      btn.classList.add('on');
+      if(ctx.state==='suspended')await ctx.resume();
+      await load();
+      // пока грузилось, могли нажать другой пример или паузу — тогда не запускаем
+      if(current!==v||!btn.classList.contains('on'))return;
+      start();
     };
-    v.pause=pause;
+    v.pause=()=>{if(playing)pause();else btn.classList.remove('on')};
     segs.forEach(s=>s.onclick=()=>{if(s.dataset.m===mode)return;mode=s.dataset.m;segs.forEach(x=>x.classList.toggle('on',x===s));
       lab.innerHTML=mode==='a'?'<i class="fa-solid fa-mobile-screen-button"></i> Запись на телефон':'<i class="fa-solid fa-sliders"></i> Сведено плагином';
       if(playing&&gain){const t=ctx.currentTime;['a','b'].forEach(k=>{gain[k].gain.setTargetAtTime(k===mode?1:0,t,.012)})}
